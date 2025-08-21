@@ -1,0 +1,266 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{57529452-80E9-4D3F-997F-9478CB2B5B4C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>SEN371_Project</RootNamespace>
+    <AssemblyName>SEN371-Project</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=1.1.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.1.1.2\lib\net451\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=5.1.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.5.1.2\lib\net451\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=5.1.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.5.1.2\lib\net451\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Twilio, Version=6.11.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Twilio.6.11.0\lib\net451\Twilio.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="adminForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="adminForm.Designer.cs">
+      <DependentUpon>adminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="connection\API.cs" />
+    <Compile Include="dataHandler\client.cs" />
+    <Compile Include="dataHandler\databaseCon.cs" />
+    <Compile Include="connection\VoIP.cs" />
+    <Compile Include="dataHandler\DataLog.cs" />
+    <Compile Include="dataHandler\Employee.cs" />
+    <Compile Include="dataHandler\Jobs.cs" />
+    <Compile Include="dataHandler\Services.cs" />
+    <Compile Include="ClosingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClosingForm.Designer.cs">
+      <DependentUpon>ClosingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMaintenanceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClientMaintenanceForm.Designer.cs">
+      <DependentUpon>ClientMaintenanceForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CallSimulator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CallSimulator.Designer.cs">
+      <DependentUpon>CallSimulator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="dataHandler\Validation.cs" />
+    <Compile Include="managementDeptForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="managementDeptForm.Designer.cs">
+      <DependentUpon>managementDeptForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ServicesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ServicesForm.Designer.cs">
+      <DependentUpon>ServicesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PackageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PackageForm.Designer.cs">
+      <DependentUpon>PackageForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CallCenterForm.Designer.cs">
+      <DependentUpon>CallCenterForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApplicationForm.Designer.cs">
+      <DependentUpon>ApplicationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="functionalAreas\callCentre.cs" />
+    <Compile Include="functionalAreas\clientMange.cs" />
+    <Compile Include="functionalAreas\contractMaintenance.cs" />
+    <Compile Include="functionalAreas\manager.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="functionalAreas\serviceDept.cs" />
+    <Compile Include="userExperience\formatUX.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <EmbeddedResource Include="ClientMaintenanceForm.resx">
+      <DependentUpon>ClientMaintenanceForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ClosingForm.resx">
+      <DependentUpon>ClosingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CallSimulator.resx">
+      <DependentUpon>CallSimulator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="managementDeptForm.resx">
+      <DependentUpon>managementDeptForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PackageForm.resx">
+      <DependentUpon>PackageForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ServicesForm.resx">
+      <DependentUpon>ServicesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CallCenterForm.resx">
+      <DependentUpon>CallCenterForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ApplicationForm.resx">
+      <DependentUpon>ApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="ClassDiagram.cd" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\wall-1846965_1280.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Premier Service Solutions 540_110 px_Final.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\8a720004f629af85320f020fa2627e6e-3608888290.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\104300714-john-chambers-pindrop-3539755681.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Tony-Hawk-137489040.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\th-3744567738.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Wall_UnSat %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %281%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %283%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %286%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\call_incoming_phone_icon_193514.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1491254392-falsecrossrejectdecline_82951.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1491254392-falsecrossrejectdecline_829511.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\accept_icon-icons.com_71800.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Profile Pic 1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Profile Pic 2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Profile Pic 3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\awnsercall.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Endcall.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\favpng_icon.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
